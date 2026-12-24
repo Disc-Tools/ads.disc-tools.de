@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/logo.svg?v=20261224-orange" type="image/svg+xml">
+<title>Advertise · Disc-Tools</title>
+<meta name="description" content="Rent ad space on Disc-Tools and reach Discord users directly.">
+<style>
+@font-face{font-family:Onest;src:url("https://disc-tools.de/static/fonts/Onest/Onest.woff2?v=1") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("https://disc-tools.de/static/fonts/SpaceGrotesk/SpaceGrotesk.woff2?v=1") format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0a0d13;--surface:#12161f;--hover:#171c29;--border:#232c40;--text:#edf1fa;--muted:#a6b0c5;--accent:#fbbf24;--blurple:#f59e0b;--primary:#d97706;--display:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:16px/1.55 Onest,system-ui,sans-serif}
+main{flex:1 0 auto;width:100%}
+footer{flex-shrink:0;margin-top:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--display);line-height:1.15}
+.container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border);background:rgb(18 22 31/92%);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 20px/1 var(--display)}
+.brand img{width:30px;height:30px}
+.nav-links{display:flex;gap:25px;font-size:14px;color:var(--muted)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-links a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid transparent;border-radius:7px;font-size:14px;font-weight:650;cursor:pointer;font-family:inherit}
+.button-primary{background:var(--primary);color:#fff}
+.button-primary:hover{background:#b45309}
+.button-outline{border-color:var(--border);background:none;color:var(--text)}
+.button-outline:hover{background:var(--hover)}
+.intro{padding-block:clamp(46px,8vw,90px) clamp(36px,6vw,64px)}
+.eyebrow{color:var(--accent);font-size:14px;font-weight:650;margin:0 0 12px}
+.intro h1{font-size:clamp(2.45rem,6vw,4.2rem);letter-spacing:-.045em;max-width:19ch}
+.intro h1 .nw{white-space:nowrap}
+.intro p{max-width:55ch;margin:16px 0 24px;color:var(--muted);font-size:clamp(1rem,2vw,1.125rem)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:8px;background:var(--surface);margin-top:44px}
+.stat{padding:18px 20px}
+.stat+.stat{border-left:1px solid var(--border)}
+.stat b{display:block;font:700 26px/1.1 var(--display)}
+.stat span{color:var(--muted);font-size:13px}
+.ph{color:#e5c887}
+section{padding-block:56px;border-top:1px solid var(--border)}
+.section-heading{margin-bottom:28px}
+.section-heading h2{font-size:29px;letter-spacing:-.025em}
+.section-heading p{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.toggle{display:inline-flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;margin-bottom:24px}
+.toggle button{background:none;border:0;color:var(--muted);font:650 14px Onest,sans-serif;padding:9px 18px;cursor:pointer}
+.toggle button.active{background:var(--primary);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.slot{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:24px;display:flex;flex-direction:column}
+.slot.featured{border-color:var(--blurple)}
+.tag{align-self:flex-start;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.slot h3{font-size:20px}
+.slot .where{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.price{font:700 34px/1 var(--display)}
+.price small{font:400 14px Onest,sans-serif;color:var(--muted)}
+.slot ul{margin:18px 0 24px;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.slot li{padding:6px 0;border-top:1px solid var(--border)}
+.slot .button{margin-top:auto;justify-content:center}
+.mock{border:1px dashed var(--border);border-radius:7px;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:18px;background:var(--bg)}
+.mock-home{height:72px}.mock-side{height:120px}.mock-foot{height:52px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:24px}
+.step b.num{font:700 15px var(--display);color:var(--accent)}
+.step h3{font-size:17px;margin:10px 0 8px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+.specs{border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden}
+.specs table{width:100%;border-collapse:collapse;font-size:14px}
+.specs th,.specs td{text-align:left;padding:13px 18px;border-top:1px solid var(--border)}
+.specs tr:first-child th,.specs tr:first-child td{border-top:0}
+.specs th{color:var(--muted);font-weight:600;width:34%}
+.faq{border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.faq details{padding:16px 20px}
+.faq details+details{border-top:1px solid var(--border)}
+.faq summary{font-weight:650;cursor:pointer}
+.faq p{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:70ch}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:29px;letter-spacing:-.025em}
+.cta p{color:var(--muted);margin:8px 0 0}
+footer{border-top:1px solid var(--border);padding-block:32px;color:var(--muted);font-size:14px}
+.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:840px){
+ .slots,.steps{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:nth-child(3){border-left:0}
+ .stat:nth-child(n+3){border-top:1px solid var(--border)}
+ .nav-links{display:none}
+ .container{width:calc(100% - 32px)}
+ .nav{gap:12px}
+ .button{padding-inline:12px}
+}
+
+/* design pass 2026-12-24 */
+:root{--surface-2:#161c29;--border-soft:#1b2334;--green:#57d38c;--green-bg:rgb(87 211 140/10%);--amber:#e5c887}
+::selection{background:var(--blurple);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body{background:var(--bg)}
+header{background:rgb(10 13 19/88%)}
+.brand{letter-spacing:-.02em}
+.nav-links a{padding:6px 2px}
+.button{border-radius:8px;transition:background .15s,border-color .15s,transform .15s}
+.button:active{transform:translateY(1px)}
+.button-outline{background:var(--surface)}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+footer{background:#0c1018}
+/* home */
+.intro{padding-top:clamp(56px,8vw,96px)}
+.intro .button{margin-right:8px}
+.stats{border-radius:10px;overflow:hidden;background:var(--surface)}
+.stat{padding:20px 22px}
+.stat b{font-size:28px;letter-spacing:-.02em}
+.stat span{display:block;margin-top:3px}
+section{padding-block:64px}
+.slot,.step{border-radius:10px;background:var(--surface);transition:border-color .15s,background .15s}
+.slot:hover,.step:hover{border-color:#2e3a56;background:var(--surface-2)}
+.slot.featured{box-shadow:inset 0 0 0 1px var(--blurple)}
+.mock{border-color:#2a3550;background:#0c1018;border-radius:8px;line-height:1.5}
+.price{letter-spacing:-.03em}
+.slot li{padding:8px 0}
+.step b.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.specs,.faq{border-radius:10px}
+.faq summary{padding:2px 0}
+.faq summary:hover{color:var(--accent)}
+.toggle{border-radius:8px;background:var(--surface);padding:3px}
+.toggle button{border-radius:6px;padding:7px 16px}
+.toggle button.active{background:var(--primary)}
+/* login */
+.login-wrap{border-radius:12px;background:var(--surface);box-shadow:0 24px 60px rgb(0 0 0/35%)}
+.login-logo{width:56px;height:56px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.discord-btn{box-shadow:0 8px 24px rgb(88 101 242/25%)}
+/* dashboard */
+.dash-head{padding-block:44px 4px;align-items:flex-end}
+.dash-head h1{font-size:36px}
+.dash-sub{color:var(--muted);margin:8px 0 0;font-size:15px}
+.user-chip{gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:6px 6px 6px 8px}
+.user-chip img{width:38px;height:38px;border:2px solid var(--border)}
+.user-chip .who{padding-inline:10px 14px;min-width:0}
+.user-chip b{font-size:14px;white-space:nowrap}
+.user-chip span{display:block;font-size:12px;white-space:nowrap}
+.user-chip .button{min-height:38px;border-color:transparent;background:var(--bg)}
+.user-chip .button:hover{border-color:var(--border);background:var(--hover)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.summary .tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:18px 20px}
+.tile span{display:block;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.tile b{display:block;font:700 30px/1.15 var(--display);letter-spacing:-.02em;margin-top:6px}
+.tile small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.grid{gap:20px;padding-block:20px 64px}
+.grid .card{border-radius:10px;padding:24px;background:var(--surface)}
+.card-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.card-icon{flex-shrink:0;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--accent)}
+.card-icon svg{width:19px;height:19px}
+.grid .card h2{font-size:18px;letter-spacing:-.015em;margin:1px 0 3px}
+.grid .card .card-head p{margin:0;font-size:13.5px;line-height:1.45}
+.empty{border-radius:9px;padding:30px 22px;background:var(--bg)}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
+.empty .button{margin-top:16px;min-height:40px}
+.slot-list{display:flex;flex-direction:column;gap:10px}
+.slot-row{align-items:center;border:1px solid var(--border-soft);border-radius:9px;background:var(--bg);padding:13px 15px}
+.slot-row:first-of-type{border-top:1px solid var(--border-soft)}
+.slot-row .slot-name{font-weight:600;font-size:14.5px}
+.slot-row .slot-dims{display:block;color:var(--muted);font-size:12.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green);border:1px solid rgb(87 211 140/25%);border-radius:999px;padding:4px 11px;font-size:12.5px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.card-link{display:inline-block;margin-top:16px;color:var(--accent);font-size:14px;font-weight:600}
+.card-link:hover{text-decoration:underline;text-underline-offset:4px}
+.dropzone{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border:1.5px dashed #2e3a56;border-radius:10px;background:var(--bg);padding:30px 20px;cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.drag{border-color:var(--blurple);background:rgb(245 158 11/7%)}
+.dropzone svg{width:26px;height:26px;color:var(--accent);margin-bottom:4px}
+.dropzone b{font-size:15px}
+.dropzone span{color:var(--muted);font-size:13px}
+.dropzone .browse{color:var(--accent);font-weight:650}
+#banner-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.preview-frame{display:none;margin-top:16px;border:1px solid var(--border);border-radius:9px;background:var(--bg);padding:12px}
+.preview-frame.show{display:block}
+#banner-preview{margin:0 auto;border-radius:6px}
+#banner-info{margin:12px 0 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#banner-info .ok{color:var(--green);font-weight:650}
+#banner-info .warn{color:var(--amber);font-weight:650}
+.mini-stats{gap:14px}
+.mini-stats div{border-radius:9px;background:var(--bg);padding:18px}
+.mini-stats span{order:-1;display:block;font-size:12px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.mini-stats{display:grid}
+.mini-stats div{display:flex;flex-direction:column}
+.mini-stats b{font-size:30px;letter-spacing:-.02em;margin-top:6px}
+.mini-stats small{color:var(--muted);font-size:12.5px;margin-top:2px}
+#gate{border-radius:12px;box-shadow:0 24px 60px rgb(0 0 0/35%)}
+@media(max-width:840px){
+ .summary{grid-template-columns:1fr 1fr}
+ .dash-head{align-items:flex-start}
+ .dash-head h1{font-size:30px}
+ .container{width:calc(100% - 32px)}
+ .grid .card{padding:20px}
+ section{padding-block:48px}
+}
+@media(max-width:480px){
+ .summary{gap:12px}
+ .summary .tile{padding:15px 16px}
+ .tile b{font-size:25px}
+ .user-chip{width:100%}
+ .user-chip .who{flex:1}
+ .slot-row{padding:12px}
+}
+
+footer{overflow:hidden;padding-bottom:0}
+.footer-wordmark{overflow:hidden;pointer-events:none;user-select:none;display:flex;justify-content:center;margin-top:clamp(8px,2vw,24px)}
+.footer-wordmark span{display:block;flex:0 0 auto;width:max-content;text-align:center;transform:translateY(.33em);font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(64px,17.5vw,320px);font-weight:700;line-height:1.1;letter-spacing:-.03em;white-space:nowrap;color:rgba(251,191,36,.85);background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(253,230,138,.88) 42%,rgba(245,158,11,.38));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+</style>
+<style>
+/* Unified footer 2026-12-24 */
+footer.ufooter{overflow:hidden;padding:56px 0 0;margin-top:auto;border-top:1px solid rgba(255,255,255,.08);background:transparent;color:#a6b0c5;font-family:Onest,system-ui,sans-serif}
+footer.ufooter .ufooter-inner{width:min(1240px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:2.1fr 1fr 1.15fr 1.15fr 1fr;gap:40px 32px;align-items:start;text-align:left}
+footer.ufooter .ufooter-brand a.ufooter-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;font-weight:700;text-decoration:none}
+footer.ufooter .ufooter-brand a.ufooter-logo img{width:28px;height:28px;display:block}
+footer.ufooter .ufooter-socials{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:20px 0 16px;padding:0;list-style:none}
+footer.ufooter .ufooter-socials a{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;border:0;background:none;border-radius:0;padding:0;color:#c6cddc;text-decoration:none;transition:color .15s}
+footer.ufooter .ufooter-socials a:hover{color:var(--u-accent,#8c96ff)}
+footer.ufooter .ufooter-socials svg{width:20px;height:20px;fill:currentColor;display:block}
+footer.ufooter .ufooter-note{margin:0 0 6px;font-size:13px;line-height:1.5;color:#8d97ab}
+footer.ufooter nav.ufooter-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+footer.ufooter nav.ufooter-col h2{margin:2px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-family:Onest,system-ui,sans-serif}
+footer.ufooter nav.ufooter-col a{color:#a6b0c5;font-size:14px;line-height:1.4;text-decoration:none}
+footer.ufooter nav.ufooter-col a:hover{color:var(--u-accent,#8c96ff)}
+footer.ufooter .ufooter-cookie{background:none;border:0;padding:0;color:#a6b0c5;cursor:pointer;display:inline-flex}
+footer.ufooter .ufooter-cookie:hover{color:var(--u-accent,#8c96ff)}
+@media(max-width:1000px){footer.ufooter .ufooter-inner{grid-template-columns:1fr 1fr 1fr}footer.ufooter .ufooter-brand{grid-column:1/-1}}
+@media(max-width:600px){footer.ufooter{padding-top:40px}footer.ufooter .ufooter-inner{grid-template-columns:1fr 1fr;width:calc(100% - 40px)}}
+</style><style>
+/* Header behaviour from disc-tools.de 2026-12-24: sticky, blur, floating pill on scroll */
+html{scroll-padding-top:96px}
+.uheader{position:sticky;top:0;z-index:50;--header-inset:max(8px,calc((100% - 1212px)/2));--header-gutter:24px;--header-easing:cubic-bezier(.22,1,.36,1);background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.uheader::before{content:"";position:absolute;inset:0;border:1px solid transparent;border-bottom-color:rgba(255,255,255,.08);background:rgb(18 22 31/92%);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);pointer-events:none;transition:inset 400ms var(--header-easing),border-radius 400ms var(--header-easing),border-color 400ms var(--header-easing),box-shadow 400ms var(--header-easing)}
+.uheader>*{position:relative;z-index:1;transition:width 400ms var(--header-easing),transform 400ms var(--header-easing)}
+.uheader.is-pill::before{inset:12px var(--header-inset) -8px;border-color:rgba(255,255,255,.1);border-radius:999px;box-shadow:0 16px 40px rgb(3 6 12/55%)}
+.uheader.is-pill>*{width:min(1164px,calc(100% - 2*(var(--header-inset) + var(--header-gutter))));margin-inline:auto;transform:translateY(10px)}
+@media(max-width:600px){.uheader{--header-inset:4px;--header-gutter:16px}.uheader.is-pill::before{inset:8px var(--header-inset) -6px;border-radius:20px}.uheader.is-pill>*{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.uheader::before,.uheader>*{transition:none}}
+</style><style>
+/* Footer wordmark gap: tighter, uniform on all sites 2026-12-24 */
+footer.ufooter .footer-wordmark{margin-top:calc(clamp(-72px,-4.5vw,-28px) - clamp(20px,5.6vw,102px) - clamp(12px,2.5vw,40px));padding-top:0}
+</style><style>
+/* Footer wordmark gap v2: tighter, uniform on all sites 2026-12-24 */
+footer.ufooter .footer-wordmark{margin-top:calc(clamp(64px,17.5vw,320px) * -0.46 + 8px);padding-top:0}
+</style></head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#"><img src="logo.svg?v=20261224-orange" alt="">Disc-Tools</a>
+    <nav class="nav-links">
+      <a href="#slots">Ad spaces</a><a href="#how">How it works</a><a href="#specs">Specs</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions"><a class="button button-outline" href="/dashboard/">Dashboard</a></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <p class="eyebrow">Advertising</p>
+    <h1>Rent ad space on <span class="nw">Disc-Tools.</span></h1>
+    <p>Your banner on the tools Discord users open every day — server owners, moderators and community managers. One fixed price, no auction, no bidding war.</p>
+    <a class="button button-primary" href="#slots">See ad spaces</a>
+    <a class="button button-outline" href="#how">How it works</a>
+
+    <div class="stats">
+      <div class="stat"><b>401</b><span>Visitors · last 30 days</span></div>
+      <div class="stat"><b>1,844</b><span>Page views · last 30 days</span></div>
+      <div class="stat"><b>19</b><span>Live tools</span></div>
+      <div class="stat"><b id="stat-members">362</b><span>Discord members</span></div>
+    </div>
+    <p class="note">Real numbers: visitors &amp; page views for disc-tools.de from our own Umami analytics, 24 Nov – 24 Dec 2026. Discord members update live from the Disc-Tools API.</p>
+  </div>
+
+  <section id="slots">
+    <div class="section-heading">
+      <h2>Ad spaces</h2>
+      <p>Prices are placeholders for this preview. Every space is exclusive — one advertiser per slot, no rotation with competitors.</p>
+    </div>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button id="btn-week" class="active" onclick="setPeriod('week')">Weekly</button>
+      <button id="btn-month" onclick="setPeriod('month')">Monthly <span style="opacity:.75">−25%</span></button>
+    </div>
+    <div class="slots">
+      <article class="slot featured">
+        <span class="tag">Most visible</span>
+        <div class="mock mock-home">Your banner here<br>970 × 250</div>
+        <h3>Homepage banner</h3>
+        <p class="where">Top of disc-tools.de, above the tool directory.</p>
+        <div class="price">€<span data-week="49" data-month="147">49</span> <small>/ <span class="per">week</span></small></div>
+        <ul>
+          <li>970 × 250, responsive down to mobile</li>
+          <li>Exclusive slot, always visible</li>
+          <li>Click stats included</li>
+        </ul>
+        <button class="button button-primary" onclick="book('Homepage banner')">Book this space</button>
+      </article>
+      <article class="slot">
+        <span class="tag">Tool pages</span>
+        <div class="mock mock-side">Your banner here<br>300 × 250</div>
+        <h3>Sidebar</h3>
+        <p class="where">Next to the tools people use — lookups, builders, generators.</p>
+        <div class="price">€<span data-week="29" data-month="87">29</span> <small>/ <span class="per">week</span></small></div>
+        <ul>
+          <li>300 × 250 on tool pages</li>
+          <li>Exclusive slot, always visible</li>
+          <li>Click stats included</li>
+        </ul>
+        <button class="button button-outline" onclick="book('Sidebar')">Book this space</button>
+      </article>
+      <article class="slot">
+        <span class="tag">Site-wide</span>
+        <div class="mock mock-foot">Your banner here · 728 × 90</div>
+        <h3>Footer banner</h3>
+        <p class="where">Bottom of every page across disc-tools.de.</p>
+        <div class="price">€<span data-week="19" data-month="57">19</span> <small>/ <span class="per">week</span></small></div>
+        <ul>
+          <li>728 × 90, responsive down to mobile</li>
+          <li>Shown site-wide</li>
+          <li>Click stats included</li>
+        </ul>
+        <button class="button button-outline" onclick="book('Footer banner')">Book this space</button>
+      </article>
+    </div>
+    <p class="note">Preview only — checkout is not live yet. Prices exclude VAT where applicable.</p>
+  </section>
+
+  <section id="how">
+    <div class="section-heading"><h2>How it works</h2></div>
+    <div class="steps">
+      <div class="step"><b class="num">1</b><h3>Pick a space</h3><p>Choose a slot and a week or month. If a space is taken, you join the waitlist for the next opening.</p></div>
+      <div class="step"><b class="num">2</b><h3>Send your banner</h3><p>Upload your creative and link. We check it fits the specs and the site — usually within a day.</p></div>
+      <div class="step"><b class="num">3</b><h3>Go live</h3><p>Your ad runs for the booked period. You get click stats, and you can renew before it ends.</p></div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="section-heading"><h2>Ad specs</h2></div>
+    <div class="specs"><table>
+      <tr><th>Formats</th><td>PNG, JPG, GIF or WebP — no scripts, no tracking pixels</td></tr>
+      <tr><th>Sizes</th><td>Homepage 970 × 250 · Sidebar 300 × 250 · Footer 728 × 90 (2× retina welcome)</td></tr>
+      <tr><th>File size</th><td>Max. 300 KB</td></tr>
+      <tr><th>Link</th><td>One destination URL, marked as advertising (rel="sponsored")</td></tr>
+      <tr><th>Not allowed</th><td>NSFW, gambling, crypto schemes, fake download buttons, anything that breaks Discord's terms</td></tr>
+      <tr><th>Premium users</th><td>Ads are hidden for Premium members</td></tr>
+    </table></div>
+  </section>
+
+  <section id="faq">
+    <div class="section-heading"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>Who sees my ad?</summary><p>Visitors of disc-tools.de — mostly Discord server owners, moderators and community managers using the tools. Premium members don't see ads.</p></details>
+      <details><summary>Is the slot really exclusive?</summary><p>Yes. One advertiser per space for the whole booked period. Your banner is not rotated with anyone else's.</p></details>
+      <details><summary>What if my space is already booked?</summary><p>You can reserve the next free week or month, or join the waitlist and we'll message you when it opens up.</p></details>
+      <details><summary>Can I cancel?</summary><p>Before your ad goes live, yes — full refund. Once it's running, the booked period runs to the end.</p></details>
+      <details><summary>Do you design banners?</summary><p>Not yet. Send a finished banner in the sizes above; if it doesn't fit, we'll tell you what to fix.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Want a space?</h2>
+      <p>Tell us which slot and when — we'll confirm availability.</p>
+    </div>
+    <div>
+      <button class="button button-primary" onclick="book('Any space')">Book a space</button>
+      <a class="button button-outline" href="#">Join Discord</a>
+    </div>
+  </section>
+<aside class="ad-slot ad-slot--footer" hidden aria-label="Advertisement" style="max-width:970px;margin:32px auto;padding:0 16px;text-align:center"><span style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:8px">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6223306610300371" data-ad-slot="8224737192" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>
+</main>
+
+<footer class="ufooter" style="--u-accent:#fbbf24"><div class="ufooter-inner"><div class="ufooter-brand"><a class="ufooter-logo" href="https://ads.disc-tools.de/"><img src="/logo.svg?v=20261224-orange" width="28" height="28" alt="">Disc-Tools</a><ul class="ufooter-socials"><li><a href="https://discord.gg/rtRs8rhj5u" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a href="https://www.twitch.tv/disc_tools" aria-label="Twitch" title="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a></li><li><a href="https://www.youtube.com/@disctoolsapp" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a href="https://github.com/Disc-Tools/ads.disc-tools.de" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a href="https://www.instagram.com/disc.tools" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a href="https://www.tiktok.com/@disc.tools" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://x.com/disc_tools" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li></ul><p class="ufooter-note">Advertising preview.</p><p class="ufooter-note">Not affiliated with Discord Inc.</p></div><nav class="ufooter-col" aria-label="Product"><h2>Product</h2><a href="https://ads.disc-tools.de/#slots">Ad spaces</a><a href="https://ads.disc-tools.de/#how">How it works</a><a href="https://ads.disc-tools.de/#specs">Specs</a><a href="https://ads.disc-tools.de/#faq">FAQ</a><a href="https://ads.disc-tools.de/dashboard/">Advertiser dashboard</a><a href="https://ads.disc-tools.de/login/">Log in</a></nav><nav class="ufooter-col" aria-label="Community"><h2>Community</h2><a href="https://discord.gg/rtRs8rhj5u">Support server</a><a href="https://disc-tools.de/partners/">Partner Program</a><a href="https://disc-tools.de/about/">About Disc-Tools</a><a href="https://disc-tools.de/learn/">Discord guides</a><a href="https://disc-tools.de/donate/">Support Disc-Tools</a></nav><nav class="ufooter-col" aria-label="Other Services"><h2>Other Services</h2><a href="https://disc-tools.de/">Main site</a><a href="https://dash.disc-tools.de/">Dashboard</a><a href="https://developers.disc-tools.de/">Developers</a><a href="https://docs.disc-tools.de/">Documentation</a><a href="https://status.disc-tools.de/">Status</a><a href="https://hosting.disc-tools.de/">Hosting</a></nav><nav class="ufooter-col" aria-label="Legal"><h2>Legal</h2><a href="https://disc-tools.de/legal/imprint/">Imprint</a><a href="https://disc-tools.de/legal/privacy-policy/">Privacy Policy</a><a href="https://disc-tools.de/legal/terms-of-service/">Terms of Service</a></nav></div><div class="footer-wordmark" aria-hidden="true"><span>Disc-Tools</span></div></footer>
+
+<script>
+function setPeriod(p){
+  document.getElementById('btn-week').classList.toggle('active',p==='week');
+  document.getElementById('btn-month').classList.toggle('active',p==='month');
+  document.querySelectorAll('[data-week]').forEach(el=>el.textContent=el.dataset[p]);
+  document.querySelectorAll('.per').forEach(el=>el.textContent=p);
+}
+function book(slot){
+  location.href='/dashboard/?slot='+encodeURIComponent(slot);
+}
+</script>
+<script>
+fetch('https://disc-tools.de/api/stats').then(r=>r.json()).then(d=>{if(d.communityMembers)document.getElementById('stat-members').textContent=d.communityMembers.toLocaleString('en-US')}).catch(()=>{});
+</script>
+<script src="/static/js/snow.js" defer></script>
+<script src="/static/js/header-pill.js?v=1" defer></script>
+<script src="/static/js/ads-consent.js?v=1" defer></script>
+</body>
+</html>
