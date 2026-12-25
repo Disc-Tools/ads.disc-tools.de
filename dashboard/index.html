@@ -366,6 +366,7 @@ footer.ufooter .footer-wordmark{margin-top:calc(clamp(64px,17.5vw,320px) * -0.46
 </div>
 </main>
 <script>
+if(new URLSearchParams(location.search).has('t'))history.replaceState(null,'',location.pathname);
 const q=new URLSearchParams(location.search).get('slot');
 fetch('https://disc-tools.de/api/auth/me',{credentials:'include'}).then(r=>r.json()).then(d=>{
  if(d.authenticated&&d.user){
@@ -379,7 +380,7 @@ fetch('https://disc-tools.de/api/auth/me',{credentials:'include'}).then(r=>r.jso
   document.querySelector('.user-chip b').textContent=name;
   document.getElementById('logout-btn').addEventListener('click',()=>{
    fetch('https://disc-tools.de/api/auth/logout',{method:'POST',credentials:'include'})
-    .catch(()=>{}).then(()=>{location.href='/login/';});
+    .catch(()=>{}).then(()=>{location.href='/dashboard/logout';});
   });
  }else{document.getElementById('gate').classList.remove('hidden');}
 }).catch(()=>{document.getElementById('gate').classList.remove('hidden');});
