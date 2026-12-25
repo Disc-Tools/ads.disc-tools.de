@@ -23,7 +23,7 @@
     (document.querySelector('.ufooter-brand') || document.querySelector('footer') || document.body).append(settings);
     const options = panel.querySelector('.dt-consent-options');
     const adToggle = panel.querySelector('[data-ad-consent]');
-    const slots = [...document.querySelectorAll('.ad-slot')];
+    const slots = [...document.querySelectorAll('.ad-slot, [data-public-ad]')];
     let adsLoaded = false;
     let adStatus = null;
     async function isNonPremium() {
@@ -39,21 +39,77 @@
             return adStatus;
         } catch { return (adStatus = false); }
     }
+    function pushAds() {
+        for (const slot of slots) {
+            slot.hidden = false;
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+            catch { slot.hidden = true; }
+        }
+    }
+    function googleCmpPresent() {
+        return typeof window.__tcfapi === 'function'
+            || !!window.googlefc
+            || !!document.querySelector('iframe[name="googlefcPresent"]');
+    }
+    // Google's Privacy & messaging CMP rides on adsbygoogle.js. Pushing units
+    // before the visitor answers its GDPR message no-fills and burns the
+    // <ins> (never retried) -- the exact bug fixed on disc-tools.de in
+    // consent-ui.js. Wait for the TCF state to settle, then push once.
+    // No CMP (message not applicable/published for this host): push directly.
+    function pushAdsWhenConsentReady() {
+        const started = Date.now();
+        const waitCmp = () => {
+            if (googleCmpPresent()) { waitTcf(); return; }
+            if (Date.now() - started > 3000) { pushAds(); return; }
+            setTimeout(waitCmp, 100);
+        };
+        let settled = false;
+        let sawMessage = false;
+        const pushOnce = () => {
+            if (settled) return;
+            settled = true;
+            setTimeout(pushAds, 350);
+        };
+        const onTcData = (tcData, success) => {
+            if (!success || !tcData) return;
+            if (tcData.eventStatus === 'cmpuishown') sawMessage = true;
+            if (tcData.gdprApplies === false
+                || tcData.eventStatus === 'tcloaded'
+                || tcData.eventStatus === 'useractioncomplete') pushOnce();
+        };
+        const waitTcf = () => {
+            if (settled) return;
+            if (Date.now() - started > 120000) return;
+            try {
+                if (typeof window.__tcfapi === 'function') {
+                    window.__tcfapi('addEventListener', 2, onTcData);
+                    window.__tcfapi('ping', 2, data => {
+                        if (!data) return;
+                        if (data.gdprApplies === false) pushOnce();
+                        else if (data.displayStatus === 'visible') sawMessage = true;
+                        else if (sawMessage && data.cmpLoaded && data.displayStatus === 'hidden') pushOnce();
+                    });
+                } else if (!googleCmpPresent()) {
+                    pushOnce();
+                    return;
+                }
+            } catch { /* keep trying until deadline */ }
+            if (!settled) setTimeout(waitTcf, 1000);
+        };
+        waitCmp();
+    }
     async function startAds() {
         if (!consent?.advertising || !slots.length || adsLoaded || !(await isNonPremium())) return;
+        if (!consent?.advertising) return;
         adsLoaded = true;
         const script = document.createElement('script');
         script.async = true;
         script.crossOrigin = 'anonymous';
         script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6223306610300371';
         script.addEventListener('load', () => {
-            if (!consent?.advertising) return;
-            for (const slot of slots) {
-                slot.hidden = false;
-                try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
-                catch { slot.hidden = true; }
-            }
+            if (consent?.advertising) pushAdsWhenConsentReady();
         }, { once: true });
+        script.addEventListener('error', () => { adsLoaded = false; }, { once: true });
         document.head.append(script);
     }
     function save(nextConsent) {
